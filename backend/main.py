@@ -51,7 +51,7 @@ def chat(data:ChatRequest):
 
 
     except Exception as e:
-
+        
 
         return {
 

@@ -1,112 +1,251 @@
+<!--&lt;!&ndash;<!DOCTYPE html>&ndash;&gt;-->
+<!--&lt;!&ndash;<html lang="ru">&ndash;&gt;-->
+
+<!--&lt;!&ndash;<head>&ndash;&gt;-->
+<!--&lt;!&ndash;    <meta charset="UTF-8">&ndash;&gt;-->
+<!--&lt;!&ndash;    <meta name="viewport" content="width=device-width, initial-scale=1.0">&ndash;&gt;-->
+
+<!--&lt;!&ndash;    <title>Статистический чат-бот</title>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    <link rel="stylesheet" href="style.css">&ndash;&gt;-->
+<!--&lt;!&ndash;</head>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;<body>&ndash;&gt;-->
+
+<!--&lt;!&ndash;<div class="container">&ndash;&gt;-->
+
+<!--&lt;!&ndash;    <div class="header">&ndash;&gt;-->
+<!--&lt;!&ndash;        📊 Статистический чат-бот&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;    <div id="chat" class="chat">&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <div class="bot message">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="avatar">🤖</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            <div class="bubble">&ndash;&gt;-->
+<!--&lt;!&ndash;                Здравствуйте! Задайте вопрос по статистике Кыргызстана.&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;    <div class="input-area">&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <input&ndash;&gt;-->
+<!--&lt;!&ndash;            id="msg"&ndash;&gt;-->
+<!--&lt;!&ndash;            type="text"&ndash;&gt;-->
+<!--&lt;!&ndash;            placeholder="Введите вопрос..."&ndash;&gt;-->
+<!--&lt;!&ndash;            onkeydown="if(event.key==='Enter') send()"&ndash;&gt;-->
+<!--&lt;!&ndash;        >&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <button onclick="send()">&ndash;&gt;-->
+<!--&lt;!&ndash;            ➤&ndash;&gt;-->
+<!--&lt;!&ndash;        </button>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;<script src="script.js"></script>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;</body>&ndash;&gt;-->
+<!--&lt;!&ndash;</html>&ndash;&gt;-->
+
+
 <!--<!DOCTYPE html>-->
 <!--<html lang="ru">-->
-
 <!--<head>-->
-<!--    <meta charset="UTF-8">-->
-<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
-
-<!--    <title>Статистический чат-бот</title>-->
-
-<!--    <link rel="stylesheet" href="style.css">-->
+<!--  <meta charset="UTF-8">-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--  <title>Статистический чат-бот</title>-->
+<!--  <link rel="stylesheet" href="style.css">-->
 <!--</head>-->
-
-
 <!--<body>-->
-
-<!--<div class="container">-->
-
-<!--    <div class="header">-->
-<!--        📊 Статистический чат-бот-->
-<!--    </div>-->
-
-
-<!--    <div id="chat" class="chat">-->
-
-<!--        <div class="bot message">-->
-<!--            <div class="avatar">🤖</div>-->
-
-<!--            <div class="bubble">-->
-<!--                Здравствуйте! Задайте вопрос по статистике Кыргызстана.-->
-<!--            </div>-->
+<!--  <div class="app-shell">-->
+<!--    <div class="chat-card">-->
+<!--      <div class="chat-header">-->
+<!--        <div class="brand">-->
+<!--          <div class="brand-icon">📊</div>-->
+<!--          <h1>Статистический чат-бот</h1>-->
 <!--        </div>-->
+<!--        <div class="status">-->
+<!--          <span class="status-dot"></span>-->
+<!--          Онлайн-->
+<!--        </div>-->
+<!--        <button id="clearChatButton" class="icon-button" title="Очистить чат">🗑</button>-->
+<!--      </div>-->
 
+<!--      <div id="chat" class="chat">-->
+<!--        <div class="bot-message message">-->
+<!--          <div class="avatar">AI</div>-->
+<!--          <div class="message-content">-->
+<!--            <div class="bubble">Здравствуйте! Задайте вопрос по статистике Кыргызстана.</div>-->
+<!--            <time class="message-time">&#45;&#45;:&#45;&#45;</time>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <form id="chatForm" class="input-area">-->
+<!--        <textarea id="msg" placeholder="Введите вопрос..."></textarea>-->
+<!--        <button id="sendButton" type="submit" class="send-button">➤</button>-->
+<!--      </form>-->
+
+<!--      <div id="suggestions" class="suggestions">-->
+<!--        <div class="suggestion-chip">Население</div>-->
+<!--        <div class="suggestion-chip">ВВП</div>-->
+<!--        <div class="suggestion-chip">Цены</div>-->
+<!--      </div>-->
+
+<!--      <div class="footer-note">Данные предоставлены stat.gov.kg</div>-->
 <!--    </div>-->
+<!--  </div>-->
 
-
-<!--    <div class="input-area">-->
-
-<!--        <input-->
-<!--            id="msg"-->
-<!--            type="text"-->
-<!--            placeholder="Введите вопрос..."-->
-<!--            onkeydown="if(event.key==='Enter') send()"-->
-<!--        >-->
-
-<!--        <button onclick="send()">-->
-<!--            ➤-->
-<!--        </button>-->
-
-<!--    </div>-->
-
-
-<!--</div>-->
-
-
-<!--<script src="script.js"></script>-->
-
-
+<!--  <script src="script.js"></script>-->
 <!--</body>-->
 <!--</html>-->
 
 
-<!DOCTYPE html>
+
+
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Статистический чат-бот</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>KG Stat Assistant</title>
   <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#messageInput" data-i18n="skipToInput">Перейти к полю ввода</a>
+
   <div class="app-shell">
-    <div class="chat-card">
-      <div class="chat-header">
-        <div class="brand">
-          <div class="brand-icon">📊</div>
-          <h1>Статистический чат-бот</h1>
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
+
+    <aside id="sidebar" class="sidebar" aria-label="Навигация" aria-hidden="false">
+      <div class="sidebar-header">
+        <div class="brand" aria-label="KG Stat Assistant">
+          <span class="brand-mark" aria-hidden="true">KG</span>
+          <span class="brand-copy">
+            <strong>KG Stat Assistant</strong>
+            <span data-i18n="brandSubtitle">Официальная статистика</span>
+          </span>
         </div>
-        <div class="status">
-          <span class="status-dot"></span>
-          Онлайн
-        </div>
-        <button id="clearChatButton" class="icon-button" title="Очистить чат">🗑</button>
+
+        <button id="closeSidebarButton" class="icon-button sidebar-close" type="button" aria-label="Закрыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
       </div>
 
-      <div id="chat" class="chat">
-        <div class="bot-message message">
-          <div class="avatar">AI</div>
-          <div class="message-content">
-            <div class="bubble">Здравствуйте! Задайте вопрос по статистике Кыргызстана.</div>
-            <time class="message-time">--:--</time>
+      <button id="newChatButton" class="new-chat-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span data-i18n="newChat">Новый чат</span>
+      </button>
+
+      <nav class="topics" aria-labelledby="topicsTitle">
+        <h2 id="topicsTitle" data-i18n="topicsTitle">Популярные темы</h2>
+        <div id="topicList" class="topic-list"></div>
+      </nav>
+
+      <section class="capability-card" aria-labelledby="capabilityTitle">
+        <span class="capability-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a7 7 0 0 0-4.2 12.6V19h8.4v-3.4A7 7 0 0 0 12 3Z"></path>
+            <path d="M9 22h6M9 9h.01M15 9h.01M9.5 12.5c1.5 1.2 3.5 1.2 5 0"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 id="capabilityTitle" data-i18n="capabilityTitle">Что умеет ассистент</h2>
+          <p data-i18n="capabilityText">Объясняет официальные показатели, помогает сравнивать данные и указывает источники.</p>
+        </div>
+      </section>
+
+      <div class="sidebar-source">
+        <span class="source-dot" aria-hidden="true"></span>
+        <span data-i18n="dataSource">Данные: stat.gov.kg</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-identity">
+          <button id="openSidebarButton" class="icon-button mobile-menu" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+
+          <span class="assistant-avatar" aria-hidden="true">AI</span>
+          <div>
+            <h1>KG Stat Assistant</h1>
+            <div class="online-status">
+              <span class="online-dot" aria-hidden="true"></span>
+              <span data-i18n="online">Онлайн</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <form id="chatForm" class="input-area">
-        <textarea id="msg" placeholder="Введите вопрос..."></textarea>
-        <button id="sendButton" type="submit" class="send-button">➤</button>
-      </form>
+        <div class="topbar-actions">
+          <div class="language-switch" role="group" aria-label="Выбор языка">
+            <button class="language-button" type="button" data-language="ru" aria-pressed="true">RU</button>
+            <button class="language-button" type="button" data-language="kg" aria-pressed="false">KG</button>
+          </div>
 
-      <div id="suggestions" class="suggestions">
-        <div class="suggestion-chip">Население</div>
-        <div class="suggestion-chip">ВВП</div>
-        <div class="suggestion-chip">Цены</div>
-      </div>
+          <button id="clearChatButton" class="icon-button" type="button" aria-label="Очистить чат">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
 
-      <div class="footer-note">Данные предоставлены stat.gov.kg</div>
-    </div>
+      <section id="chatRegion" class="chat-region" aria-label="Чат с ассистентом">
+        <div id="messageList" class="message-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+      </section>
+
+      <section class="composer-section" aria-label="Поле сообщения">
+        <div id="requestStatus" class="request-status" role="status" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer" novalidate>
+          <label class="sr-only" for="messageInput" data-i18n="inputLabel">Введите вопрос</label>
+          <div class="composer-input-wrap">
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="1"
+              maxlength="2000"
+              autocomplete="off"
+              data-i18n-placeholder="inputPlaceholder"
+              placeholder="Задайте вопрос о статистике Кыргызстана…"
+            ></textarea>
+            <span id="characterCounter" class="character-counter" aria-live="polite">0 / 2000</span>
+          </div>
+
+          <button id="sendButton" class="send-button" type="submit" aria-label="Отправить сообщение" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 4 17 8-17 8 3-8-3-8Z"></path>
+              <path d="M7 12h14"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p class="disclaimer" data-i18n="disclaimer">Ответы формируются автоматически. Проверяйте важные показатели по указанным официальным источникам.</p>
+      </section>
+    </main>
   </div>
-
-  <script src="script.js"></script>
 </body>
 </html>
