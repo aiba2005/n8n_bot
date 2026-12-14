@@ -1,6 +1,6 @@
 """Build the versioned n8n workflow, reusing only its existing credential reference.
 
-Usage: python build_workflow.py --source n8n_data/workflow-published-before-fixes.json
+Usage: python build_workflow.py --source private_data/n8n_data/workflow-published-before-fixes.json
 This creates a reviewable JSON file; it does not publish or change a database.
 """
 

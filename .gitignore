@@ -18,6 +18,7 @@ n8n_data/
 chat_state/
 backups/
 artifacts/
+private_data/
 
 # Database and logs
 *.sqlite

@@ -11,7 +11,7 @@ services:
       N8N_SECURE_COOKIE: "false"
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "false"
     volumes:
-      - ./n8n_data:/home/node/.n8n
+      - ./private_data/n8n_data:/home/node/.n8n
 
   backend:
     build: ./backend
