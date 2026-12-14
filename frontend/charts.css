@@ -1,0 +1,26 @@
+.message-body.message-body--charts { width: min(100%, 900px); max-width: 100%; min-width: 0; }
+.stat-chart { margin: 16px 0 0; padding: 18px; min-width: 0; max-width: 100%; overflow: hidden; color: #0f172a; background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; box-shadow: 0 5px 22px #0f172a05; white-space: normal; }
+.stat-chart-title { font-size: 16px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.stat-chart-unit { margin: 4px 0 12px; color: #64748b; font-size: 13px; }
+.stat-chart-toolbar, .stat-chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stat-chart-toolbar { margin: 12px 0; }
+.stat-chart-button { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 10px; background: #fff; color: #475569; font-size: 12px; cursor: pointer; }
+.stat-chart-button[aria-pressed="true"] { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.stat-chart-download { margin-left: auto; }
+.stat-chart-legend { margin: 8px 0; }
+.stat-chart-series { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 4px; background: none; font-size: 12px; cursor: pointer; text-align: left; }
+.stat-chart-series[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.stat-chart-swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.stat-chart-viewport, .stat-chart-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+svg.stat-chart-svg { display: block; width: 100%; height: auto; fill: none; stroke: none; stroke-width: 1; }
+.stat-chart-svg circle:focus, .stat-chart-svg rect[tabindex]:focus { outline: 2px solid #0f172a; outline-offset: 2px; }
+.stat-chart-note { margin: 6px 0; color: #64748b; font-size: 12px; }
+.stat-chart-details { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 13px; }
+.stat-chart-details summary { color: #2563eb; cursor: pointer; }
+.stat-chart-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.stat-chart-table th, .stat-chart-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; }
+.stat-chart-table th:first-child { text-align: left; }
+.stat-chart-table thead { background: #f8fafc; }
+.stat-chart-sources { display: grid; gap: 3px; margin-top: 12px; font-size: 11px; }
+.stat-chart-sources a { color: #64748b; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .stat-chart { padding: 12px; border-radius: 12px; } .stat-chart-download { margin-left: 0; } .stat-chart-title { font-size: 14px; } }

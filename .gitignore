@@ -15,6 +15,9 @@ __pycache__/
 
 # n8n runtime
 n8n_data/
+chat_state/
+backups/
+artifacts/
 
 # Database and logs
 *.sqlite

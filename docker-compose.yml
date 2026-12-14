@@ -1,10 +1,52 @@
-version: "3.8"
-
 services:
   n8n:
-    image: n8nio/n8n
-    restart: always
+    # n8n 2.47.7: keep the restored database on the verified image.
+    image: n8nio/n8n@sha256:b4b90747b81fcda7e76550c0d3aa7f0f64917a1e9573cff40d6834eaf2e0f8ea
+    restart: unless-stopped
     ports:
-      - "5678:5678"
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Bishkek
+      TZ: Asia/Bishkek
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "false"
     volumes:
       - ./n8n_data:/home/node/.n8n
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/chat
+      CHAT_DB_PATH: /app/state/sessions.sqlite3
+      CHAT_HISTORY_ENABLED: "true"
+    volumes:
+      - chat_state:/app/state
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - n8n
+
+  frontend:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5500:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["demo"]
+    command: tunnel --no-autoupdate --protocol http2 --url http://frontend:80
+    restart: "no"
+    depends_on:
+      - frontend
+
+volumes:
+  chat_state:
+    name: n8n_bot_chat_sessions
+    external: true

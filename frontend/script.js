@@ -493,6 +493,7 @@
     const MAX_STORED_MESSAGES = 50;
     const LANGUAGE_STORAGE_KEY = "kg-stat-language";
     const MESSAGE_STORAGE_KEY = "kg-stat-messages";
+    const SESSION_STORAGE_KEY = "kg-stat-session";
     const ALLOWED_LANGUAGES = new Set(["ru", "kg"]);
     const ERROR_CODES = new Set([
         "unavailable",
@@ -504,6 +505,8 @@
         "invalidJson",
         "configuration",
         "unknown",
+        "rateLimit",
+        "busy",
     ]);
 
     const translations = {
@@ -540,6 +543,8 @@
             chatLabel: "Чат с ассистентом",
             emptyResponse: "Сервис вернул пустой ответ.",
             errors: {
+                rateLimit: "Сервис ответов временно перегружен. Подождите немного и повторите вопрос — история сохранена.",
+                busy: "Предыдущий вопрос ещё обрабатывается. Дождитесь ответа.",
                 unavailable: "Не удалось подключиться к сервису. Проверьте соединение и попробуйте снова.",
                 timeout: "Сервис отвечает слишком долго. Попробуйте отправить вопрос ещё раз.",
                 validation: "Проверьте вопрос: он должен содержать от 1 до 2000 символов.",
@@ -597,6 +602,8 @@
             chatLabel: "Ассистент менен чат",
             emptyResponse: "Сервис бош жооп кайтарды.",
             errors: {
+                rateLimit: "Жооп берүү кызматы убактылуу бош эмес. Бир аз күтүп, суроону кайталаңыз — тарых сакталды.",
+                busy: "Мурунку суроо иштелип жатат. Жоопту күтүңүз.",
                 unavailable: "Сервиске туташуу мүмкүн болгон жок. Байланышты текшерип, кайра аракет кылыңыз.",
                 timeout: "Сервис өтө узак жооп берип жатат. Суроону кайра жөнөтүп көрүңүз.",
                 validation: "Суроону текшериңиз: ал 1ден 2000ге чейин символ камтышы керек.",
@@ -666,6 +673,7 @@
 
     const state = {
         language: loadLanguage(),
+        sessionId: loadSessionId(),
         messages: loadMessages(),
         isSending: false,
         sidebarOpen: false,
@@ -677,10 +685,11 @@
     let announcementTimer = 0;
 
     class ChatRequestError extends Error {
-        constructor(code) {
+        constructor(code, language = "") {
             super(code);
             this.name = "ChatRequestError";
             this.code = code;
+            this.language = language;
         }
     }
 
@@ -715,6 +724,21 @@
     function loadLanguage() {
         const storedLanguage = safeStorageGet(LANGUAGE_STORAGE_KEY);
         return ALLOWED_LANGUAGES.has(storedLanguage) ? storedLanguage : "ru";
+    }
+
+    function newId() {
+        return crypto.randomUUID();
+    }
+
+    function loadSessionId() {
+        const stored = safeStorageGet(SESSION_STORAGE_KEY);
+        if (stored && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(stored)) {
+            return stored;
+        }
+        safeStorageRemove(MESSAGE_STORAGE_KEY);
+        const id = newId();
+        safeStorageSet(SESSION_STORAGE_KEY, id);
+        return id;
     }
 
     function containsPotentialSecret(value) {
@@ -800,6 +824,8 @@
         return {
             id: typeof value.id === "string" ? value.id : createId(),
             role: value.role,
+            language: ALLOWED_LANGUAGES.has(value.language) ? value.language : "",
+            charts: value.role === "bot" ? (window.StatCharts?.normalizeList(value.charts) || []) : [],
             text: value.text.slice(0, 20000),
             timestamp: Number.isNaN(parsedTimestamp)
                 ? new Date().toISOString()
@@ -984,9 +1010,9 @@
         return welcome;
     }
 
-    function createSourceCard(sourceUrl) {
+    function createSourceCard(sourceUrl, language) {
         const card = createElement("div", "source-card");
-        const label = createElement("strong", "", currentTranslations().source);
+        const label = createElement("strong", "", (translations[language] || currentTranslations()).source);
         const link = createElement("a", "", sourceUrl);
         link.href = sourceUrl;
         link.target = "_blank";
@@ -1050,12 +1076,15 @@
 
         const body = createElement("div", "message-body");
         const displayText = message.errorCode
-            ? currentTranslations().errors[message.errorCode]
+            ? (translations[message.language] || currentTranslations()).errors[message.errorCode]
             : message.text;
         const bubble = createElement("div", "message-bubble", displayText);
+        if (ALLOWED_LANGUAGES.has(message.language)) {
+            bubble.lang = message.language === "kg" ? "ky" : "ru";
+        }
 
         if (message.sourceUrl) {
-            bubble.appendChild(createSourceCard(message.sourceUrl));
+            bubble.appendChild(createSourceCard(message.sourceUrl, message.language));
         }
 
         const meta = createElement("div", "message-meta");
@@ -1072,6 +1101,15 @@
         }
 
         body.append(bubble, meta);
+        if (!isUser && !message.errorCode && window.StatCharts) {
+            const charts = window.StatCharts.normalizeList(message.charts);
+            if (charts.length) {
+                body.classList.add("message-body--charts");
+                const visualizations = createElement("div", "message-charts");
+                for (const chart of charts) visualizations.appendChild(window.StatCharts.create(chart, message.language || state.language));
+                body.insertBefore(visualizations, meta);
+            }
+        }
         wrapper.appendChild(body);
         return wrapper;
     }
@@ -1240,15 +1278,20 @@
         return {
             text: extracted.text || currentTranslations().emptyResponse,
             sourceUrl: findSeparateSource(data) || extracted.sourceUrl,
+            language: ALLOWED_LANGUAGES.has(data?.language) ? data.language : state.language,
+            charts: window.StatCharts?.normalizeList(data?.charts) || [],
         };
     }
 
     function errorCodeForStatus(statusCode) {
         const statusMap = {
+            409: "busy",
+            429: "rateLimit",
             422: "validation",
             500: "server",
             502: "badGateway",
             504: "gatewayTimeout",
+            503: "badGateway",
         };
         return statusMap[statusCode] || "unknown";
     }
@@ -1272,12 +1315,15 @@
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ message }),
+                body: JSON.stringify({ message, language: state.language, session_id: state.sessionId, request_id: newId() }),
                 signal: controller.signal,
             });
 
             if (!response.ok) {
-                throw new ChatRequestError(errorCodeForStatus(response.status));
+                let detail;
+                try { detail = (await response.json()).detail; } catch {}
+                const code = ERROR_CODES.has(detail?.code) ? detail.code : errorCodeForStatus(response.status);
+                throw new ChatRequestError(code, ALLOWED_LANGUAGES.has(detail?.language) ? detail.language : state.language);
             }
 
             try {
@@ -1347,6 +1393,8 @@
                 role: "bot",
                 text: answer.text,
                 sourceUrl: answer.sourceUrl,
+                language: answer.language,
+                charts: answer.charts,
             };
         } catch (error) {
             const errorCode =
@@ -1358,6 +1406,7 @@
                 text: "",
                 errorCode,
                 retryText: message,
+                language: error.language || state.language,
             };
         } finally {
             if (requestId !== state.requestSequence) {
@@ -1386,6 +1435,12 @@
             state.activeController = null;
         }
         state.isSending = false;
+        const oldSessionId = state.sessionId;
+        state.sessionId = newId();
+        safeStorageSet(SESSION_STORAGE_KEY, state.sessionId);
+        if (apiBaseUrl) {
+            fetch(`${apiBaseUrl}/sessions/${oldSessionId}`, { method: "DELETE" }).catch(() => {});
+        }
         state.messages = [];
         safeStorageRemove(MESSAGE_STORAGE_KEY);
         elements.messageInput.value = "";
